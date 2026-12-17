@@ -39,6 +39,8 @@ namespace CCL.Importer.Components
             CreateMap<CoupledAttachment, CoupledAttachmentInternal>().AutoCacheAndMap();
             CreateMap<VehicleIdToTMP, VehicleIdToTMPInternal>().AutoCacheAndMap();
             CreateMap<KeepCoupledInteriorLoaded, KeepCoupledInteriorLoadedInternal>().AutoCacheAndMap();
+            CreateMap<OtherIndicatorReader, OtherIndicatorReaderInternal>().AutoCacheAndMap()
+                .ForMember(d => d.sourceIndicator, o => o.MapFrom(s => Mapper.GetFromCache(s.sourceIndicator)));
 
             CreateMap<SimPortPlotter, SimPortPlotterInternal>().AutoCacheAndMap();
         }

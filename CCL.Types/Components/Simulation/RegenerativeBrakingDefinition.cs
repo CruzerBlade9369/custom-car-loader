@@ -7,6 +7,7 @@ namespace CCL.Types.Components.Simulation
     [AddComponentMenu("CCL/Components/Simulation/Regenerative Braking Definition")]
     public class RegenerativeBrakingDefinition : SimComponentDefinitionProxy
     {
+        [Tooltip("The maximum amount of recovered power should be used for regen, in watts")]
         public float maximumRegenPower = 200000f;
         public float maxChargeBatteryLevel = 0.95f;
 
@@ -17,7 +18,7 @@ namespace CCL.Types.Components.Simulation
         {
             new PortReferenceDefinition(DVPortValueType.POWER, "TM_POWER_IN_READ"),
             new PortReferenceDefinition(DVPortValueType.POWER, "TM_POWER_OUT_READ"),
-            new PortReferenceDefinition(DVPortValueType.STATE, "DYNAMIC_BRAKE_ACTIVE"),
+            new PortReferenceDefinition(DVPortValueType.CONTROL, "DYNAMIC_BRAKE_CONTROL"),
             new PortReferenceDefinition(DVPortValueType.ELECTRIC_CHARGE, "BATTERY_CHARGE_NORMALIZED")
         };
 

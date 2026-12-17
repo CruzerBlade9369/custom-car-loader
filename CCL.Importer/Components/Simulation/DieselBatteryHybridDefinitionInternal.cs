@@ -10,9 +10,11 @@ namespace CCL.Importer.Components.Simulation
         public float maxChargeBatteryLevel = 0.95f;
         public float startChargeBatteryLevel = 0.6f;
         public float emergencyBatteryLevel = 0.4f;
-        public float batteryRechargePower = 200000f;
+        public float batteryRechargeRate = 200000f;
         public float engineRechargeThrottle = 0.5f;
+        public float adaptiveChargingMaxPower = 0f;
         public bool manualChargingOnly = false;
+        public bool adaptiveCharging = false;
         public bool adjustableChargeHysteresis = false;
 
         public string powerFuseId = string.Empty;
@@ -39,7 +41,7 @@ namespace CCL.Importer.Components.Simulation
             new(PortValueType.POWER, "TM_TOTAL_AMPS");
         public readonly PortReferenceDefinition transitionCurrentLimit =
             new(PortValueType.POWER, "TM_TRANSITION_CURRENT_LIMIT");
-        public readonly PortReferenceDefinition tmPowerIn =
+        public readonly PortReferenceDefinition tmPowerInRead =
             new(PortValueType.POWER, "TM_POWER_IN_READ");
         public readonly PortReferenceDefinition chargeDisableOverride =
             new(PortValueType.CONTROL, "CHARGING_DISABLE_OVERRIDE");
